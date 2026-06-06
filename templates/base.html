@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8Petals - Mystery of Flowers</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+
+
+        .filter-btn{
+            transition: all 0.3s ease;
+        }
+
+        .product-card{
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-[#FAF7F3] text-[#2E2E2E]">
+
+    {% block content %}
+    {% endblock %}
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+<!-- Mobile Menu -->
+
+<script>
+
+const menuBtn = document.getElementById("menu-btn");
+const mobileMenu = document.getElementById("mobile-menu");
+
+if(menuBtn && mobileMenu){
+
+    menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+    });
+
+}
+
+</script>
+
+<!-- Catalog Filters + Search -->
+
+<script>
+
+const buttons = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.product-card');
+const searchInput = document.getElementById('product-search');
+const noProducts = document.getElementById('no-products');
+
+let activeFilter = 'all';
+
+function filterProducts() {
+
+    const searchTerm = searchInput
+        ? searchInput.value.toLowerCase()
+        : '';
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const category = card.dataset.category;
+
+        const productName = card
+            .querySelector('h3')
+            .textContent
+            .toLowerCase();
+
+        const categoryMatch =
+            activeFilter === 'all' ||
+            category === activeFilter;
+
+        const searchMatch =
+            productName.includes(searchTerm);
+
+        if(categoryMatch && searchMatch){
+
+            card.style.display = 'flex';
+
+            visibleCount++;
+
+        } else {
+
+            card.style.display = 'none';
+
+        }
+
+    });
+
+    if(noProducts){
+
+        if(visibleCount === 0){
+
+            noProducts.classList.remove('hidden');
+
+        } else {
+
+            noProducts.classList.add('hidden');
+
+        }
+
+    }
+
+}
+
+buttons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        buttons.forEach(btn => {
+
+            btn.classList.remove(
+                'bg-[#C8A98A]',
+                'text-white'
+            );
+
+            btn.classList.add(
+                'border',
+                'border-[#C8A98A]',
+                'text-[#7A6552]'
+            );
+
+        });
+
+        button.classList.remove(
+            'border',
+            'border-[#C8A98A]',
+            'text-[#7A6552]'
+        );
+
+        button.classList.add(
+            'bg-[#C8A98A]',
+            'text-white'
+        );
+
+        activeFilter = button.dataset.filter;
+
+        filterProducts();
+
+    });
+
+});
+
+if(searchInput){
+
+    searchInput.addEventListener(
+        'input',
+        filterProducts
+    );
+
+}
+
+</script>
+
+</body>    
+</html>

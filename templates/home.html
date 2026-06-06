@@ -1,1 +1,1913 @@
-<h1>Welcome to 8Petals</h1>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<nav class="bg-white shadow-sm sticky top-0 z-50">
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <div class="flex items-center justify-between">
+
+            <!-- Logo -->
+
+            <img src="{% static 'images/logo resized.png' %}"
+                 alt="8Petals"
+                 class="h-16 md:h-24">
+
+            <!-- Desktop Menu -->
+
+            <div class="hidden md:flex items-center gap-8">
+
+                <a href="#">Home</a>
+                <a href="{% url 'catalog' %}">Collections</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#faqs">FAQs</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+            <!-- Desktop CTA -->
+
+            <a href="https://wa.me/919561507467"
+               class="hidden md:flex bg-[#C8A98A] text-white px-6 py-3 rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-500 items-center gap-2">
+
+                Place an Order →
+
+            </a>
+
+            <!-- Mobile Menu Button -->
+
+            <button id="menu-btn"
+                    title="Toggle Menu"
+                    aria-label="Toggle Menu"
+                    aria-expanded="false"
+                    class="md:hidden">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke-width="1.5"
+                     stroke="currentColor"
+                     class="w-8 h-8">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+        <!-- Mobile Menu -->
+
+        <div id="mobile-menu"
+     class="hidden md:hidden py-6 border-t border-[#E5DDD5]">
+
+            <div class="flex flex-col gap-5 text-center">
+
+                <a href="#">Home</a>
+                <a href="{% url 'catalog' %}">Collections</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#faqs">FAQs</a>
+                <a href="#contact">Contact</a>
+
+                <a href="https://wa.me/919561507467"
+                   class="bg-[#C8A98A] text-white py-3 rounded-full mt-3">
+
+                    Place an Order
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+<section class="max-w-7xl mx-auto px-6 pt-4 pb-20">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+        <!-- Left Content -->
+        <div class="max-w-xl">
+
+            <p class="text-[#C8A98A] tracking-widest uppercase text-sm mb-4">
+                Mystery of Flowers
+            </p><div class="w-20 h-[2px] bg-[#C8A98A] mt-3 mb-6"></div>
+
+            <h1 class="heading-font text-4xl md:text-6xl text-[#2E2E2E] leading-[1.1]">
+
+                Thoughtfully Crafted Gifts
+                For Every Special Moment
+
+            </h1>
+
+            <p class="mt-6 text-gray-600 text-lg">
+
+                Discover handcrafted bouquets,
+                curated gift hampers, and beautiful crochet creations
+                designed to make every occasion unforgettable.
+
+            </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                <a href="{% url 'catalog' %}"
+                   class="bg-[#C8A98A] text-white px-8 py-4 rounded-full hover:opacity-90 w-full sm:w-auto text-center">
+
+                    Explore Collection
+
+                </a>
+
+                <a href="https://wa.me/919561507467"
+                   class="border border-[#C8A98A] text-[#7A6552] px-8 py-4 rounded-full w-full sm:w-auto text-center">
+
+                    Chat on WhatsApp
+
+                </a>
+                
+
+            </div>
+            <p class="mt-4 text-sm text-gray-500 text-center sm:text-left">
+    Delivery Available Across Pune & Nearby Areas
+</p>
+
+        </div>
+
+        <!-- Right Image -->
+
+        <div>
+
+            <img src="{% static 'images/hero1.jpg' %}"
+                 alt="Hero Image"
+                 class="rounded-[24px] md:rounded-[40px] shadow-2xl w-full hover:scale-[1.02] transition duration-500" >
+
+        </div>
+
+    </div>
+
+</section>
+ 
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+
+<!-- Collections Section -->
+
+<section id="collections" class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Section Heading -->
+
+        <div class="text-center mb-16">
+
+            <p class="text-[#C8A98A] uppercase tracking-[4px] text-sm mb-3">
+                Our Collections
+            </p>
+
+            <h2 class="heading-font text-4xl md:text-5xl text-[#2E2E2E]">
+                    Explore Our Signature Collections
+            </h2>
+
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                Explore our thoughtfully curated collection of bouquets,
+                gift hampers, and handmade crochet creations.
+            </p>
+
+        </div>
+
+        <!-- Cards -->
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Bouquets -->
+
+            <div class="group overflow-hidden rounded-[30px] shadow-lg bg-[#FAF7F3] flex flex-col hover:-translate-y-2 transition-all duration-500">
+
+                <div class="overflow-hidden">
+
+                    <img src="{% static 'images/bouquet.jpg' %}"
+                         alt="Bouquets"
+                         class="w-full h-96 object-cover group-hover:scale-110 transition duration-700">
+
+                </div>
+
+                <div class="p-8 flex flex-col flex-grow">
+
+                    <h3 class="heading-font text-3xl mb-3">
+                        Bouquets
+                    </h3>
+
+                    <p class="text-gray-600 mb-5">
+                        Elegant floral arrangements crafted to celebrate love,
+                        gratitude, birthdays, anniversaries, and every special occasion.
+                    </p>
+
+                    <a href="{% url 'catalog' %}"
+                       class="text-[#C8A98A] font-medium mt-auto">
+                        Explore →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Gift Hampers -->
+
+            <div class="group overflow-hidden rounded-[30px] shadow-lg bg-[#FAF7F3] flex flex-col hover:-translate-y-2 transition-all duration-500">
+
+                <div class="overflow-hidden">
+
+                    <img src="{% static 'images/hamper.jpg' %}"
+                         alt="Gift Hampers"
+                         class="w-full h-96 object-cover group-hover:scale-110 transition duration-700">
+
+                </div>
+
+                <div class="p-8 flex flex-col flex-grow">
+
+                    <h3 class="heading-font text-3xl mb-3">
+                        Gift Hampers
+                    </h3>
+
+                    <p class="text-gray-600 mb-5">
+                        Beautifully curated hampers thoughtfully designed for
+                        birthdays, weddings, anniversaries, festive gifting, and celebrations.
+                    </p>
+
+                    <a href="{% url 'catalog' %}"
+                       class="text-[#C8A98A] font-medium mt-auto">
+                        Explore →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Crochet -->
+
+            <div class="group overflow-hidden rounded-[30px] shadow-lg bg-[#FAF7F3] flex flex-col hover:-translate-y-2 transition-all duration-500">
+
+                <div class="overflow-hidden">
+
+                    <img src="{% static 'images/crochet.jpg' %}"
+                         alt="Crochet Creations"
+                         class="w-full h-96 object-cover group-hover:scale-110 transition duration-700">
+
+                </div>
+
+                <div class="p-8 flex flex-col flex-grow">
+
+                    <h3 class="heading-font text-3xl mb-3">
+                        Crochet Creations
+                    </h3>
+
+                    <p class="text-gray-600 mb-5">
+                        Handmade crochet gifts and keepsakes crafted with care,
+                        designed to be treasured long after the flowers fade.
+                    </p>
+
+                    <a href="{% url 'catalog' %}"
+                       class="text-[#C8A98A] font-medium mt-auto">
+                        Explore →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+
+<!-- Why Choose 8Petals -->
+
+<section class="py-24 bg-[#FAF7F3]">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center mb-16">
+
+            <p class="text-[#C8A98A] uppercase tracking-[4px] text-sm mb-3">
+                Why Choose Us
+            </p>
+
+            <h2 class="heading-font text-4xl md:text-5xl text-[#2E2E2E]">
+                Crafted Beyond Expectations
+            </h2>
+
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                Every bouquet, hamper, and crochet creation is thoughtfully
+                designed to make gifting more meaningful and memorable.
+            </p>
+            
+
+        </div>
+
+        <!-- Features -->
+
+    <div class="flex flex-col md:flex-row justify-between gap-8 text-center">            <!-- Feature 1 -->
+
+            <div class="bg-white rounded-[25px] p-8 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
+
+                <div class="w-16 h-16 rounded-full bg-[#F5EDE5] flex items-center justify-center mb-6 mx-auto">
+                    <i class="fa-solid fa-seedling text-[#C8A98A] text-2xl"></i>
+                </div>
+
+                <h3 class="heading-font text-2xl mb-3">
+                    Premium Floral Designs
+                </h3>
+
+                <p class="text-gray-600 flex-grow">
+                    Elegant bouquets crafted to celebrate life's special moments.
+                </p>
+
+                
+
+            </div>
+
+            <!-- Feature 2 -->
+
+            <div class="bg-white rounded-[25px] p-8 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
+
+                <div class="w-16 h-16 rounded-full bg-[#F5EDE5] flex items-center justify-center mb-6 mx-auto">
+                    <i class="fa-solid fa-gift text-[#C8A98A] text-2xl"></i>
+                </div>
+
+                <h3 class="heading-font text-2xl mb-3">
+                    Personalized Gift Hampers
+                </h3>
+
+                <p class="text-gray-600 flex-grow">
+                    Curated gifting experiences tailored for every occasion.
+                </p>
+
+            </div>
+
+            <!-- Feature 3 -->
+
+            <div class="bg-white rounded-[25px] p-8 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
+
+                <div class="w-16 h-16 rounded-full bg-[#F5EDE5] flex items-center justify-center mb-6 mx-auto">
+                    <i class="fa-solid fa-heart text-[#C8A98A] text-2xl"></i>
+                </div>
+
+                <h3 class="heading-font text-2xl mb-3">
+                    Handmade Crochet Keepsakes
+                </h3>
+
+                <p class="text-gray-600 flex-grow">
+                    Unique handcrafted creations designed to be treasured forever.
+                </p>
+
+            </div>
+
+            <!-- Feature 4 -->
+
+            <div class="bg-white rounded-[25px] p-8 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
+
+                <div class="w-16 h-16 rounded-full bg-[#F5EDE5] flex items-center justify-center mb-6 mx-auto">
+                    <i class="fa-solid fa-truck text-[#C8A98A] text-2xl"></i>
+                </div>
+
+                <h3 class="heading-font text-2xl mb-3">
+                    Delivery Across Pune
+                </h3>
+
+                <p class="text-gray-600 flex-grow">
+                    Reliable doorstep delivery ensuring your surprises arrive beautifully.
+                </p>
+
+            </div>
+
+        </div>
+
+
+                <!-- Statistics Row -->
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 gap-y-10 mt-20 text-center">
+
+            <div>
+                <h3 class="heading-font text-4xl text-[#C8A98A]">
+                    500+
+                </h3>
+
+                <p class="mt-2 text-gray-600">
+                    Happy Customers
+                </p>
+            </div>
+
+            <div>
+                <h3 class="heading-font text-4xl text-[#C8A98A]">
+                    1000+
+                </h3>
+
+                <p class="mt-2 text-gray-600">
+                    Gifts Delivered
+                </p>
+            </div>
+
+            <div>
+                <h3 class="heading-font text-4xl text-[#C8A98A]">
+                    15+
+                </h3>
+
+                <p class="mt-2 text-gray-600">
+                    Crochet Designs
+                </p>
+            </div>
+
+            <div>
+                <h3 class="heading-font text-4xl text-[#C8A98A]">
+                    Pune
+                </h3>
+
+                <p class="mt-2 text-gray-600">
+                    Wide Delivery
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+    <!-- Seasonal Highlight Section -->
+
+<section class="py-24 bg-white">
+
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="relative overflow-hidden rounded-[32px] shadow-2xl group">
+
+            <img src="{% static 'images/summer-banner.png' %}"
+                alt="Seasonal Collection"
+                class="w-full h-[550px] md:h-[550px] object-cover scale-105 group-hover:scale-110 transition duration-1000">
+
+            <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/45 to-black/20"></div>
+
+            <!-- <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-5 py-2 rounded-full shadow-lg">
+
+                <span class="text-[#7A6552] text-sm font-medium">
+                    ✨ Limited Collection
+                </span>
+
+            </div> -->
+
+            <!-- Content -->
+
+            <div class="absolute inset-0 flex items-center">
+
+                <div class="max-w-sm  md:max-w-xl px-6 md:px-16 text-white">
+                    <p class="uppercase tracking-[4px] text-sm mb-3 text-[#F5EDE5]">
+                        Seasonal Highlight
+                    </p>
+
+                    <div class="w-20 h-[2px] bg-white/80 mb-6"></div>
+
+                    <h2 class="heading-font text-3xl md:text-6xl leading-tight">
+                        Summer Bloom
+                        Collection
+
+                    </h2>
+
+                    <p class="mt-6 text-lg text-gray-100 leading-relaxed">
+
+                        Celebrate the beauty of the season with thoughtfully
+                        crafted bouquets, curated gift hampers, and handmade
+                        crochet keepsakes designed to create unforgettable moments.
+
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mt-6">
+
+                        <a href="{% url 'catalog' %}"
+                        class="inline-flex items-center justify-center w-full md:w-auto gap-2 bg-white text-[#7A6552] px-8 py-4 rounded-full font-medium hover:bg-[#FAF7F3] transition duration-300 shadow-lg">
+
+                            Explore Collection →
+
+                        </a>
+
+                        <a href="https://wa.me/919561507467"
+                        class="inline-flex items-center justify-center w-full md:w-auto gap-2 border border-white text-white px-8 py-4 rounded-full font-medium hover:bg-white hover:text-[#7A6552] transition duration-300">
+
+                            Chat on WhatsApp
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+
+
+<!-- Best Sellers Section -->
+
+<section class="py-24 bg-[#FAF7F3]">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center mb-16">
+
+            <p class="text-[#C8A98A] uppercase tracking-[4px] text-sm mb-3">
+                Customer Favorites
+            </p>
+
+            <h2 class="heading-font text-4xl md:text-5xl text-[#2E2E2E]">
+                Our Best Sellers
+            </h2>
+
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                Discover the creations our customers love the most,
+                thoughtfully crafted to make every occasion memorable.
+            </p>
+
+        </div>
+
+        <!-- Featured Product -->
+
+        <div class="group relative overflow-hidden rounded-[32px] mb-8 shadow-xl">
+
+            <img src="{% static 'images/bestseller-featured.png' %}"
+                 alt="Princess Pink Rose Bouquet"
+                 class="w-full  object-contain group-hover:scale-105 transition duration-700">
+
+            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+
+            <div class="absolute inset-0 flex items-center">
+
+                <div class="max-w-sm md:max-w-lg px-6 md:px-10 text-white">
+                    <span class="bg-white/20 backdrop-blur px-4 py-2 rounded-full text-sm">
+                        Best Seller
+                    </span>
+
+                    <h3 class="heading-font text-2xl md:text-5xl mt-10 mb-3">                        
+                        Princess Pink Rose Bouquet
+                    </h3>
+
+                    <p class="mt-4 text-gray-200">
+                        A timeless arrangement featuring elegant pink roses,
+                        crafted to celebrate love, joy, and unforgettable moments.
+                    </p>
+
+                    <a href="https://wa.me/919561507467"
+                       class="inline-flex mt-6 bg-white text-[#7A6552] px-6 py-3 rounded-full font-medium">
+
+                        Inquire on WhatsApp
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Secondary Products -->
+
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+
+
+<!-- Hamper 1 -->
+
+        <div class="group bg-white rounded-[32px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-500 flex flex-col">
+
+            <div class="h-80 flex items-center justify-center bg-white p-4">
+
+                <img src="{% static 'images/bestseller-hamper.jpeg' %}"
+                    class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-700"
+                    alt="Personalized Monogram & Heart Gift Hamper">
+
+            </div>
+
+            <div class="p-8 flex-grow">
+
+                <h3 class="heading-font text-3xl mb-3">
+                    Personalized Monogram & Heart Gift Hamper
+                </h3>
+
+                <p class="text-gray-600">
+                    A personalized gifting experience crafted to leave a lasting impression.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Hamper 2 -->
+
+        <div class="group bg-white rounded-[32px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-500 flex flex-col">
+
+            <div class="h-80 flex items-center justify-center bg-white p-4">
+
+                <img src="{% static 'images/bestseller-hamper-2.jpeg' %}"
+                    class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-700"
+                    alt="Balloon Garland Cake & Flower Tray Hamper">
+
+            </div>
+
+            <div class="p-8 flex-grow">
+
+                <h3 class="heading-font text-3xl mb-3">
+                    Balloon Garland Cake & Flower Tray Hamper
+                </h3>
+
+                <p class="text-gray-600">
+                    A luxurious celebration hamper perfect for birthdays and milestones.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        </div>
+
+                <!-- Bottom Grid -->
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+
+        <div class="group bg-white rounded-[32px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-500 flex flex-col">
+
+            <div class="h-72 flex items-center justify-center bg-white p-4">
+
+                <img src="{% static 'images/bestseller-crochet-1.jpeg' %}"
+                    class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-700"
+                    alt="Crochet Daisy Flower Bouquet">
+
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="heading-font text-2xl">
+                    Crochet Daisy Flower Bouquet
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="group bg-white rounded-[32px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-500 flex flex-col">
+
+            <div class="h-72 flex items-center justify-center bg-white p-4">
+
+                <img src="{% static 'images/bestseller-bouquet-2.jpeg' %}"
+                    class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-700"
+                    alt="Sunflower, Lily & Tulip Bouquet">
+
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="heading-font text-2xl">
+                    Sunflower, Lily & Tulip Bouquet
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="group bg-white rounded-[32px] overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-500 flex flex-col">
+
+            <div class="h-72 flex items-center justify-center bg-white p-4">
+
+                <img src="{% static 'images/bestseller-crochet-2.jpeg' %}"
+                    class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-700"
+                    alt="Crochet Panda Amigurumi Plushie">
+
+            </div>
+
+            <div class="p-6">
+
+                <h3 class="heading-font text-2xl">
+                    Crochet Panda Amigurumi Plushie
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        </div>
+
+
+    </div>
+    </div>
+</section>
+
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+
+<!-- Custom Orders Section -->
+
+<section class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="bg-[#2E2E2E] rounded-[32px] overflow-hidden shadow-2xl">
+
+            <div class="grid md:grid-cols-2 items-center">
+
+                <!-- Left Content -->
+
+                <div class="p-10 md:p-16 text-white">
+
+                    <p class="uppercase tracking-[4px] text-sm text-[#C8A98A] mb-4">
+                        Personalized Gifting
+                    </p>
+
+                    <div class="w-20 h-[2px] bg-[#C8A98A] mb-6"></div>
+                    <p class="italic text-[#C8A98A] mb-4">
+                        "Every gift tells a story."
+                    </p>
+                    <h2 class="heading-font text-4xl md:text-5xl leading-tight">
+                        Have Something
+                        Special In Mind?
+                    </h2>
+
+                    <p class="mt-6 text-gray-300 text-lg leading-relaxed">
+
+                        Looking for something unique?
+
+                        We create custom bouquets, curated gift hampers,
+                        and handmade crochet keepsakes tailored to your
+                        preferences and special occasions.
+
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 mt-8">
+
+                        <span class="bg-white/10 backdrop-blur px-4 py-2 rounded-full text-sm">
+                            Personalized Hampers
+                        </span>
+
+                        <span class="bg-white/10 backdrop-blur px-4 py-2 rounded-full text-sm">
+                            Custom Bouquets
+                        </span>
+
+                        <span class="bg-white/10 backdrop-blur px-4 py-2 rounded-full text-sm">
+                            Handmade Crochet
+                        </span>
+
+                        <span class="bg-white/10 backdrop-blur px-4 py-2 rounded-full text-sm">
+                            Special Occasions
+                        </span>
+
+                    </div>
+
+                    <a href="https://wa.me/919561507467?text=Hi%20I%20would%20like%20to%20place%20a%20custom%20order"
+                       class="inline-flex items-center gap-2 mt-8 bg-[#C8A98A] px-8 py-4 rounded-full text-white font-medium hover:opacity-90 transition duration-300">
+
+                        Let's Create Something Special →
+
+                    </a>
+                    <p class="mt-4 text-sm text-gray-400">
+                    Share your idea on WhatsApp and we'll help bring it to life.
+                    </p>
+
+                </div>
+
+                <!-- Right Image -->
+
+                <div class="relative h-full">
+                    <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-5 py-2 rounded-full shadow-lg">
+                        <span class="text-[#7A6552] text-sm font-medium">
+                            Made Just For You
+                        </span>
+                    </div>
+
+                    <img src="{% static 'images/custom-order.jpg' %}"
+                         alt="Custom Orders"
+                         class="w-full h-full object-cover transition duration-1000 hover:scale-105">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+
+<!-- Reviews Section -->
+
+<section id="reviews" class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center mb-16">
+            
+
+            <p class="text-[#C8A98A] uppercase tracking-[4px] text-sm mb-3">
+                Testimonials
+            </p>
+
+            <h2 class="heading-font text-4xl md:text-5xl text-[#2E2E2E]">
+                Loved By Our Customers
+            </h2>
+            
+
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                Every bouquet, hamper, and crochet creation is crafted with care,
+                and nothing makes us happier than seeing our customers smile.
+            </p>
+            <p class="mt-4 text-sm text-gray-500">
+                Reviews collected from WhatsApp and Instagram customers.
+            </p>
+
+            
+        </div>
+        
+        <div class="flex justify-center gap-8 mb-12 text-center">
+            
+            <div>
+                <h3 class="heading-font text-4xl text-[#C8A98A]">100%</h3>
+                <p class="text-gray-600">Handcrafted</p>
+            </div>
+
+            <div>
+                <h3 class="heading-font text-4xl text-[#C8A98A]">Pune</h3>
+                <p class="text-gray-600">Wide Delivery</p>
+            </div>
+
+            <div>
+                <h3 class="heading-font text-4xl text-[#C8A98A]">★★★★★</h3>
+                <p class="text-gray-600">Customer Love</p>
+            </div>
+        </div>
+
+        
+
+        <!-- Reviews Grid -->
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="bg-[#FAF7F3] p-8 rounded-[32px] shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+                <div class="text-5xl text-[#C8A98A] opacity-30 mb-2">
+                    ❝
+                </div>
+                <div class="text-[#C8A98A] text-xl mb-4">★★★★★</div>
+
+                <p class="text-gray-700 italic">
+                    "8Petals made a special moment even more memorable. The customization was exactly what I envisioned."
+                </p>
+
+                <p class="mt-6 font-medium text-[#2E2E2E]">
+                    — Happy Customer
+                </p>
+            </div>
+
+            <div class="bg-[#FAF7F3] p-8 rounded-[32px] shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+                <div class="text-5xl text-[#C8A98A] opacity-30 mb-2">
+                    ❝
+                </div>
+                <div class="text-[#C8A98A] text-xl mb-4">★★★★★</div>
+
+                <p class="text-gray-700 italic">
+                    "The flowers looked vibrant, fresh, and lasted really well. Very happy with both the quality and service."
+                </p>
+
+                <p class="mt-6 font-medium text-[#2E2E2E]">
+                    — Verified Customer
+                </p>
+            </div>
+
+            <div class="bg-[#FAF7F3] p-8 rounded-[32px] shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+                <div class="text-5xl text-[#C8A98A] opacity-30 mb-2">
+                    ❝
+                </div>
+                <div class="text-[#C8A98A] text-xl mb-4">★★★★★</div>
+
+                <p class="text-gray-700 italic">
+                    "The bouquet was exactly the way I wanted it. Beautifully crafted and thoughtfully arranged."
+                </p>
+
+                <p class="mt-6 font-medium text-[#2E2E2E]">
+                    — Loyal Customer
+                </p>
+            </div>
+
+            <div class="bg-[#FAF7F3] p-8 rounded-[32px] shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+                <div class="text-5xl text-[#C8A98A] opacity-30 mb-2">
+                    ❝
+                </div>
+                <div class="text-[#C8A98A] text-xl mb-4">★★★★★</div>
+
+                <p class="text-gray-700 italic">
+                    "Received the bouquet and loved it! Thank you for making my day special."
+                </p>
+
+                <p class="mt-6 font-medium text-[#2E2E2E]">
+                    — Happy Recipient
+                </p>
+            </div>
+
+            <div class="bg-[#FAF7F3] p-8 rounded-[32px] shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+                <div class="text-5xl text-[#C8A98A] opacity-30 mb-2">
+                    ❝
+                </div>
+                <div class="text-[#C8A98A] text-xl mb-4">★★★★★</div>
+
+                <p class="text-gray-700 italic">
+                    "Absolutely beautiful bouquet! It exceeded my expectations and brought so much happiness."
+                </p>
+
+                <p class="mt-6 font-medium text-[#2E2E2E]">
+                    — Returning Customer
+                </p>
+            </div>
+
+            <div class="bg-[#FAF7F3] p-8 rounded-[32px] shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+                <div class="text-5xl text-[#C8A98A] opacity-30 mb-2">
+                    ❝
+                </div>
+                <div class="text-[#C8A98A] text-xl mb-4">★★★★★</div>
+
+                <p class="text-gray-700 italic">
+                    "The bouquet was lovely and beautifully arranged. It instantly brightened my day."
+                </p>
+
+                <p class="mt-6 font-medium text-[#2E2E2E]">
+                    — Pune Customer
+                </p>
+            </div>
+
+        </div>
+        <div class="text-center mt-16">
+
+    <h3 class="heading-font text-3xl text-[#2E2E2E] mb-4">
+        Ready To Make Someone Smile?
+    </h3>
+
+    <p class="text-gray-600 mb-8">
+        Explore our handcrafted bouquets, gift hampers and crochet creations.
+    </p>
+
+    <a href="https://wa.me/919561507467"
+       class="bg-[#C8A98A] text-white px-8 py-4 rounded-full inline-flex items-center gap-2">
+
+        Chat With Us On WhatsApp →
+
+    </a>
+
+</div>
+
+    </div>
+
+</section>
+
+
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+
+<!-- Instagram Gallery -->
+
+<section class="py-24 bg-[#FAF7F3]">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center mb-16">
+
+            <p class="text-[#C8A98A] uppercase tracking-[4px] text-sm mb-3">
+                Follow Our Journey
+            </p>
+
+            <h2 class="heading-font text-4xl md:text-5xl text-[#2E2E2E]">
+                Follow Us On Instagram
+            </h2>
+
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                Discover our latest bouquets, curated hampers,
+                crochet creations and behind-the-scenes moments.
+            </p>
+
+        </div>
+        <div class="flex justify-center mb-8">
+
+    <a href="https://instagram.com/_8petals_"
+       target="_blank"
+       class="bg-white px-6 py-3 rounded-full shadow-md hover:shadow-lg transition"
+       rel="noopener noreferrer">
+
+        <span class="text-[#C8A98A] font-medium">
+            @_8petals_
+        </span>
+
+    </a>
+
+</div>
+
+        <!-- Gallery -->
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+
+            <a href="https://instagram.com/_8petals_" target="_blank"
+               class="group overflow-hidden rounded-[24px]"
+               rel="noopener noreferrer">
+                <div class="relative group overflow-hidden rounded-[24px]">
+
+                     <img src="{% static 'images/insta1.jpg' %}"
+                     class="w-full aspect-[4/5] object-cover group-hover:scale-110 transition duration-700" alt="instapic">
+
+
+    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition duration-500 flex items-center justify-center">
+
+        <span class="text-white opacity-0 group-hover:opacity-100 transition duration-500">
+            View on Instagram
+        </span>
+
+    </div>
+
+</div>
+                
+            </a>
+
+            <a href="https://instagram.com/_8petals_" target="_blank"
+               class="group overflow-hidden rounded-[24px]"
+               rel="noopener noreferrer">
+<div class="relative group overflow-hidden rounded-[24px]">
+
+    <img src="{% static 'images/insta2.jpg' %}"
+                     class="w-full aspect-[4/5] object-cover group-hover:scale-110 transition duration-700"
+                     alt="instapic">
+
+
+    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition duration-500 flex items-center justify-center">
+
+        <span class="text-white opacity-0 group-hover:opacity-100 transition duration-500">
+            View on Instagram
+        </span>
+
+    </div>
+
+</div>
+                
+            </a>
+
+            <a href="https://instagram.com/_8petals_" target="_blank"
+               class="group overflow-hidden rounded-[24px]"
+               rel="noopener noreferrer">
+<div class="relative group overflow-hidden rounded-[24px]">
+
+                <img src="{% static 'images/insta3.jpg' %}"
+                     class="w-full aspect-[4/5] object-cover group-hover:scale-110 transition duration-700"
+                     alt="instapic">
+
+    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition duration-500 flex items-center justify-center">
+
+        <span class="text-white opacity-0 group-hover:opacity-100 transition duration-500">
+            View on Instagram
+        </span>
+
+    </div>
+
+</div>
+
+            </a>
+
+            <a href="https://instagram.com/_8petals_" target="_blank"
+               class="group overflow-hidden rounded-[24px]"
+               rel="noopener noreferrer">
+            <div class="relative group overflow-hidden rounded-[24px]">
+                    <img src="{% static 'images/insta4.jpg' %}"
+                     class="w-full aspect-[4/5] object-cover group-hover:scale-110 transition duration-700"
+                     alt="instapic">
+
+
+    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition duration-500 flex items-center justify-center">
+
+        <span class="text-white opacity-0 group-hover:opacity-100 transition duration-500">
+            View on Instagram
+        </span>
+
+    </div>
+
+</div>
+                
+            </a>
+
+            <a href="https://instagram.com/_8petals_" target="_blank"
+               class="group overflow-hidden rounded-[24px]"
+               rel="noopener noreferrer">
+            <div class="relative group overflow-hidden rounded-[24px]">
+                    <img src="{% static 'images/insta5.jpg' %}"
+                     class="w-full aspect-[4/5] object-cover group-hover:scale-110 transition duration-700" alt="instapic">
+
+
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition duration-500 flex items-center justify-center">
+
+        <span class="text-white opacity-0 group-hover:opacity-100 transition duration-500">
+            View on Instagram
+        </span>
+
+    </div>
+
+</div>
+                
+            </a>
+
+            <a href="https://instagram.com/_8petals_" target="_blank"
+               class="group overflow-hidden rounded-[24px] relative"
+               rel="noopener noreferrer">
+
+                <img src="{% static 'images/insta6.jpg' %}"
+                     class="w-full aspect-[4/5] object-cover group-hover:scale-110 transition duration-700"
+                     alt="instapic">
+
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+
+                    <div class="text-center text-white">
+
+                        <p class="text-3xl mb-2">
+                            📸
+                        </p>
+
+                        <p class="font-medium">
+                            Follow Us
+                            For New Arrivals
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- CTA -->
+
+        <div class="text-center mt-12">
+
+            <a href="https://instagram.com/_8petals_"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-[#C8A98A] text-white px-8 py-4 rounded-full hover:opacity-90 transition">
+
+                Follow @_8petals_ →
+
+            </a>
+
+        </div>
+        <p class="text-center text-gray-500 mt-8">
+            Fresh creations, customer moments and seasonal collections updated regularly.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+
+
+
+<!-- FAQ Section -->
+
+<section id="faqs" class="py-24 bg-[#FAF7F3]">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center mb-16">
+
+            <p class="text-[#C8A98A] uppercase tracking-[4px] text-sm mb-3">
+                Frequently Asked Questions
+            </p>
+
+            <h2 class="heading-font text-4xl md:text-5xl text-[#2E2E2E]">
+                Everything You Need To Know
+            </h2>
+
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                Find answers to the most common questions about ordering,
+                delivery, customization, and our handcrafted creations.
+            </p>
+
+        </div>
+
+        <!-- Trust Badge -->
+
+        <div class="flex justify-center mb-12">
+
+            <div class="bg-white px-6 py-3 rounded-full shadow-md">
+
+                <span class="text-[#C8A98A] font-medium">
+                    Questions We Get Asked Most Often
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- FAQ Accordion -->
+
+        <div class="max-w-4xl mx-auto space-y-5">
+
+            <!-- FAQ 1 -->
+
+            <details class="group bg-white rounded-[24px] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6">
+
+                <summary class="flex justify-between items-center cursor-pointer list-none">
+
+                    <span class="text-lg font-medium text-[#2E2E2E]">
+                        How can I place an order?
+                    </span>
+
+                    <span class="text-[#C8A98A] text-2xl group-open:rotate-45 transition duration-300">
+                        +
+                    </span>
+
+                </summary>
+
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    Browse our collections and place your order directly through
+                    WhatsApp or by calling us. We’ll guide you through the
+                    customization and delivery process.
+                </p>
+
+            </details>
+
+            <!-- FAQ 2 -->
+
+            <details class="group bg-white rounded-[24px] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6">
+
+                <summary class="flex justify-between items-center cursor-pointer list-none">
+
+                    <span class="text-lg font-medium text-[#2E2E2E]">
+                        Do you offer delivery across Pune?
+                    </span>
+
+                    <span class="text-[#C8A98A] text-2xl group-open:rotate-45 transition duration-300">
+                        +
+                    </span>
+
+                </summary>
+
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    Yes, we deliver across Pune. Delivery availability may vary
+                    depending on location, timing, and order requirements.
+                </p>
+
+            </details>
+
+            <!-- FAQ 3 -->
+
+            <details class="group bg-white rounded-[24px] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6">
+
+                <summary class="flex justify-between items-center cursor-pointer list-none">
+
+                    <span class="text-lg font-medium text-[#2E2E2E]">
+                        Can I customize bouquets and gift hampers?
+                    </span>
+
+                    <span class="text-[#C8A98A] text-2xl group-open:rotate-45 transition duration-300">
+                        +
+                    </span>
+
+                </summary>
+
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    Absolutely. We specialize in personalized bouquets, gift
+                    hampers, and unique gifting solutions tailored to your
+                    preferences and occasion.
+                </p>
+
+            </details>
+
+            <!-- FAQ 4 -->
+
+            <details class="group bg-white rounded-[24px] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6">
+
+                <summary class="flex justify-between items-center cursor-pointer list-none">
+
+                    <span class="text-lg font-medium text-[#2E2E2E]">
+                        Do you create custom crochet products?
+                    </span>
+
+                    <span class="text-[#C8A98A] text-2xl group-open:rotate-45 transition duration-300">
+                        +
+                    </span>
+
+                </summary>
+
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    Yes. We accept custom crochet requests based on design,
+                    complexity, and material availability.
+                </p>
+
+            </details>
+
+            <!-- FAQ 5 -->
+
+            <details class="group bg-white rounded-[24px] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6">
+
+                <summary class="flex justify-between items-center cursor-pointer list-none">
+
+                    <span class="text-lg font-medium text-[#2E2E2E]">
+                        How much advance notice is recommended?
+                    </span>
+
+                    <span class="text-[#C8A98A] text-2xl group-open:rotate-45 transition duration-300">
+                        +
+                    </span>
+
+                </summary>
+
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    We recommend placing orders as early as possible,
+                    especially during festive seasons, special occasions,
+                    and for customized creations.
+                </p>
+
+            </details>
+
+            <!-- FAQ 6 -->
+
+            <details class="group bg-white rounded-[24px] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6">
+
+                <summary class="flex justify-between items-center cursor-pointer list-none">
+
+                    <span class="text-lg font-medium text-[#2E2E2E]">
+                        Do you take bulk or event orders?
+                    </span>
+
+                    <span class="text-[#C8A98A] text-2xl group-open:rotate-45 transition duration-300">
+                        +
+                    </span>
+
+                </summary>
+
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    Yes. We create bouquets, hampers, and gifting solutions
+                    for birthdays, anniversaries, corporate gifting,
+                    weddings, and special events.
+                </p>
+
+            </details>
+
+            <!-- FAQ 7 -->
+
+            <details class="group bg-white rounded-[24px] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6">
+
+                <summary class="flex justify-between items-center cursor-pointer list-none">
+
+                    <span class="text-lg font-medium text-[#2E2E2E]">
+                        Can I order directly through the website?
+                    </span>
+
+                    <span class="text-[#C8A98A] text-2xl group-open:rotate-45 transition duration-300">
+                        +
+                    </span>
+
+                </summary>
+
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    Currently, orders are placed through WhatsApp or phone call.
+                    This allows us to provide a more personalized experience and
+                    discuss your requirements directly.
+                </p>
+
+            </details>
+
+        </div>
+
+        <!-- Bottom CTA -->
+
+        <div class="text-center mt-16">
+
+            <h3 class="heading-font text-3xl text-[#2E2E2E] mb-4">
+                Still Have Questions?
+            </h3>
+
+            <p class="text-gray-600 mb-8">
+                We're always happy to help and guide you with your order.
+            </p>
+
+            <a href="https://wa.me/919561507467"
+               class="inline-flex items-center gap-2 bg-[#C8A98A] text-white px-8 py-4 rounded-full hover:opacity-90 transition">
+
+                Chat With Us On WhatsApp →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Section Separator -->
+
+<div class="max-w-7xl mx-auto px-6">
+    <div class="border-t border-[#E5DDD5]"></div>
+</div>
+
+
+
+<!-- Contact Section -->
+
+<section id="contact" class="py-24 bg-white">
+
+```
+<div class="max-w-7xl mx-auto px-6">
+
+    <!-- Heading -->
+
+    <div class="text-center mb-16">
+
+        <p class="text-[#C8A98A] uppercase tracking-[4px] text-sm mb-3">
+            Contact Us
+        </p>
+
+        <h2 class="heading-font text-4xl md:text-5xl text-[#2E2E2E]">
+            Let's Create Something Beautiful
+        </h2>
+
+        <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+            Whether you're planning a special surprise, looking for a custom bouquet,
+            a curated gift hamper, or a handmade crochet creation, we'd love to help.
+        </p>
+
+    </div>
+
+    <!-- Contact Cards -->
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Left Card -->
+
+        <div class="bg-[#FAF7F3] rounded-[32px] p-10 shadow-lg hover:shadow-2xl transition-all duration-500">
+
+            <p class="text-[#C8A98A] uppercase tracking-[3px] text-sm mb-3">
+                Get In Touch
+            </p>
+
+            <h3 class="heading-font text-4xl text-[#2E2E2E] mb-6">
+                We'd Love To Hear From You
+            </h3>
+
+            <p class="text-gray-600 mb-8">
+                Reach out to us directly through WhatsApp, phone call,
+                or Instagram for orders, customizations, and inquiries.
+            </p>
+
+            <div class="space-y-4">
+
+                <a href="https://wa.me/919561507467"
+                   class="flex items-center justify-between bg-white p-5 rounded-2xl hover:shadow-lg transition duration-300">
+
+                    <span class="font-medium text-[#2E2E2E]">
+                        WhatsApp Us
+                    </span>
+
+                    <span class="text-[#C8A98A] text-lg">
+                        →
+                    </span>
+
+                </a>
+
+                <a href="tel:+919561507467"
+                   class="flex items-center justify-between bg-white p-5 rounded-2xl hover:shadow-lg transition duration-300">
+
+                    <span class="font-medium text-[#2E2E2E]">
+                        +91 9561507467
+                    </span>
+
+                    <span class="text-[#C8A98A]">
+                        Call
+                    </span>
+
+                </a>
+
+                <a href="tel:+917841926143"
+                   class="flex items-center justify-between bg-white p-5 rounded-2xl hover:shadow-lg transition duration-300">
+
+                    <span class="font-medium text-[#2E2E2E]">
+                        +91 7841926143
+                    </span>
+
+                    <span class="text-[#C8A98A]">
+                        Call
+                    </span>
+
+                </a>
+
+                <a href="https://instagram.com/_8petals_"
+                   target="_blank"
+                     rel="noopener noreferrer"
+                   class="flex items-center justify-between bg-white p-5 rounded-2xl hover:shadow-lg transition duration-300">
+
+                    <span class="font-medium text-[#2E2E2E]">
+                        @_8petals_
+                    </span>
+
+                    <span class="text-[#C8A98A]">
+                        Instagram
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Right Card -->
+
+        <div class="bg-[#2E2E2E] rounded-[32px] p-10 text-white shadow-lg hover:shadow-2xl transition-all duration-500">
+
+            <p class="text-[#C8A98A] uppercase tracking-[3px] text-sm mb-3">
+                Quick Information
+            </p>
+
+            <h3 class="heading-font text-4xl mb-8">
+                Delivery & Availability
+            </h3>
+
+            <div class="space-y-8">
+
+                <div>
+
+                    <div class="flex items-center gap-3 mb-2">
+
+                        <i data-lucide="map-pinned"
+                        class="w-5 h-5 text-[#C8A98A]"></i>
+
+                        <h4 class="text-[#C8A98A] font-medium">
+                            Delivery Area
+                        </h4>
+
+                    </div>
+
+                    <p class="text-gray-300">
+                        Delivery Available Across Pune & Nearby Areas
+                    </p>
+
+                </div>
+
+                <div>
+
+                <div class="flex items-center gap-3 mb-2">
+
+                    <i data-lucide="clock-3"
+                    class="w-5 h-5 text-[#C8A98A]"></i>
+
+                    <h4 class="text-[#C8A98A] font-medium">
+                        Business Hours
+                    </h4>
+
+                </div>
+                    <p class="text-gray-300">
+                        Monday - Sunday
+                        <br>
+                        9:00 AM - 10:00 PM
+                    </p>
+
+                </div>
+
+                <div>
+
+                <div class="flex items-center gap-3 mb-2">
+
+                    <i data-lucide="gift"
+                    class="w-5 h-5 text-[#C8A98A]"></i>
+
+                    <h4 class="text-[#C8A98A] font-medium">
+                        Services
+                    </h4>
+
+                </div>
+                    <p class="text-gray-300">
+                        Bouquets, Gift Hampers, Custom Orders,
+                        Crochet Gifts & Occasion-Based Gifting
+                    </p>
+
+                </div>
+
+                <div>
+
+                <div class="flex items-center gap-3 mb-2">
+
+                    <i data-lucide="zap"
+                    class="w-5 h-5 text-[#C8A98A]"></i>
+
+                    <h4 class="text-[#C8A98A] font-medium">
+                        Response Time
+                    </h4>
+
+                </div>
+                    <p class="text-gray-300">
+                        We typically respond within a few hours on WhatsApp.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Trust Row -->
+
+    <div class="grid md:grid-cols-3 gap-8 mt-16 text-center">
+
+        <div>
+
+            <h3 class="heading-font text-4xl text-[#C8A98A]">
+                Pune
+            </h3>
+
+            <p class="text-gray-600 mt-2">
+                Wide Delivery Coverage
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3 class="heading-font text-4xl text-[#C8A98A]">
+                Custom
+            </h3>
+
+            <p class="text-gray-600 mt-2">
+                Personalized Creations
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3 class="heading-font text-4xl text-[#C8A98A]">
+                7 Days
+            </h3>
+
+            <p class="text-gray-600 mt-2">
+                Available All Week
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- Footer -->
+
+<footer class="bg-[#2E2E2E] text-white pt-20 pb-10">
+
+
+<div class="max-w-7xl mx-auto px-6">
+
+    <div class="grid md:grid-cols-4 gap-12">
+
+        <!-- Brand -->
+
+        <div>
+
+            <h3 class="heading-font text-4xl mb-4">
+                8Petals
+            </h3>
+
+            <p class="text-[#C8A98A] italic mb-4">
+                Mystery of Flowers
+            </p>
+
+            <p class="text-gray-400 leading-relaxed">
+                Handcrafted bouquets, curated gift hampers, and beautiful
+                crochet creations designed to make every occasion unforgettable.
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div>
+
+            <h4 class="text-[#C8A98A] font-medium text-lg mb-5">
+                Quick Links
+            </h4>
+
+            <ul class="space-y-3">
+
+                <li>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'catalog' %}" class="text-gray-400 hover:text-white transition duration-300">
+                        Collections
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#reviews" class="text-gray-400 hover:text-white transition duration-300">
+                        Reviews
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#faqs" class="text-gray-400 hover:text-white transition duration-300">
+                        FAQs
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition duration-300">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Contact -->
+
+        <div>
+
+            <h4 class="text-[#C8A98A] font-medium text-lg mb-5">
+                Contact
+            </h4>
+
+            <div class="space-y-3">
+
+                <a href="tel:+919561507467"
+                   class="block text-gray-400 hover:text-white transition duration-300">
+                    +91 9561507467
+                </a>
+
+                <a href="tel:+917841926143"
+                   class="block text-gray-400 hover:text-white transition duration-300">
+                    +91 7841926143
+                </a>
+
+                <a href="https://wa.me/919561507467"
+                   class="block text-gray-400 hover:text-white transition duration-300">
+                    WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Social & Delivery -->
+
+        <div>
+
+            <h4 class="text-[#C8A98A] font-medium text-lg mb-5">
+                Follow Us
+            </h4>
+
+            <div class="space-y-3 mb-6">
+
+                <a href="https://instagram.com/_8petals_"
+                   target="_blank"
+                    rel="noopener noreferrer"
+                   class="block text-gray-400 hover:text-white transition duration-300">
+
+                    @_8petals_
+
+                </a>
+
+            </div>
+
+            <h4 class="text-[#C8A98A] font-medium text-lg mb-3">
+                Delivery
+            </h4>
+
+            <p class="text-gray-400">
+                Available Across Pune & Nearby Areas
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Divider -->
+
+    <div class="w-full h-px bg-white/10 my-10"></div>
+
+    <!-- Bottom Footer -->
+
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+
+        <p class="text-gray-500 text-sm">
+            © 2026 8Petals. All Rights Reserved.
+        </p>
+
+        <p class="text-gray-500 text-sm">
+            Crafted with ❤ for meaningful gifting.
+        </p>
+
+    </div>
+
+</div>
+
+
+</footer>
+
+<!-- Floating WhatsApp Button -->
+
+<a href="https://wa.me/919561507467"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="fixed bottom-6 right-6 z-50 group">
+
+    <div class="flex items-center gap-3 bg-[#25D366] text-white px-5 py-4 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300">
+
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             fill="currentColor"
+             viewBox="0 0 24 24"
+             class="w-6 h-6">
+
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.52 0 .22 5.29.22 11.82c0 2.08.54 4.12 1.56 5.92L0 24l6.46-1.7a11.8 11.8 0 0 0 5.59 1.42h.01c6.53 0 11.82-5.3 11.82-11.83 0-3.16-1.23-6.12-3.36-8.41zM12.06 21.5a9.67 9.67 0 0 1-4.93-1.35l-.35-.2-3.84 1.01 1.03-3.74-.23-.38a9.67 9.67 0 1 1 8.32 4.66zm5.3-7.23c-.29-.15-1.73-.85-2-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.95 1.14-.17.2-.35.22-.64.07-.29-.15-1.24-.46-2.36-1.47-.87-.78-1.46-1.75-1.63-2.04-.17-.29-.02-.44.13-.58.13-.13.29-.35.44-.52.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.01-1.04 2.46 0 1.45 1.07 2.85 1.22 3.05.15.2 2.09 3.19 5.07 4.47.71.31 1.26.49 1.69.62.71.23 1.35.2 1.86.12.57-.08 1.73-.71 1.97-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.56-.35z"/>
+
+        </svg>
+
+        <span class="hidden md:block font-medium">
+            Let's Create Something Beautiful
+        </span>
+
+    </div>
+
+</a>
+{% endblock %}

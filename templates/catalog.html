@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="py-20 md:py-24 bg-[#FAF7F3]">
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+
+<!-- <div class="mb-8">
+
+    <a href="{% url 'home' %}"
+       class="inline-flex items-center gap-2 text-[#7A6552] hover:text-[#C8A98A] transition">
+
+        ← Back to Home
+
+    </a>
+
+</div> -->
+
+        <!-- Catalog Hero Banner -->
+
+<div class="relative overflow-hidden rounded-[32px] mb-20">
+
+    <img src="{% static 'images/catalog-banner.jpg' %}"
+         alt="8Petals Collection"
+         class="w-full h-[300px] md:h-[450px] object-cover">
+
+    <div class="absolute inset-0 bg-black/45"></div>
+
+    <div class="absolute inset-0 flex items-center justify-center">
+
+        <div class="text-center text-white px-6">
+
+            <p class="uppercase tracking-[4px] text-sm mb-4">
+                Explore Our Collection
+            </p>
+
+            <h1 class="heading-font text-4xl md:text-6xl">
+                Handmade With Love,
+                Crafted For Memories
+            </h1>
+
+            <p class="mt-6 max-w-2xl mx-auto text-gray-100">
+                Discover bouquets, gift hampers, and crochet creations
+                thoughtfully designed for every special occasion.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+        <!-- Heading -->
+
+        <div class="text-center mb-12">
+
+            <p class="text-[#C8A98A] uppercase tracking-[4px] text-sm mb-3">
+                Our Collection
+            </p>
+
+            <h1 class="heading-font text-4xl md:text-5xl text-[#2E2E2E]">
+                Crafted With Love
+            </h1>
+
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                Explore our handcrafted bouquets, curated gift hampers,
+                and crochet creations designed to make every moment special.
+            </p>
+
+            <!-- Product Count -->
+
+            <div class="mt-6 inline-flex items-center px-5 py-2 rounded-full bg-white shadow-sm">
+
+                <span class="text-[#7A6552] font-medium">
+                    {{ products.count }} Handcrafted Products
+                </span>
+
+            </div>
+
+            <!-- Search -->
+
+            <div class="max-w-xl mx-auto mb-12">
+
+                <input type="text"
+                    id="product-search"
+                    placeholder="Search products..."
+                    class="w-full bg-white border border-[#E5DDD5] rounded-full px-6 py-4 focus:outline-none focus:ring-2 focus:ring-[#C8A98A]">
+
+            </div>
+
+        </div>
+
+        <!-- Filter Buttons -->
+
+        <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-16">
+
+            <button class="filter-btn bg-[#C8A98A] text-white px-6 py-3 rounded-full transition-all duration-300"
+                    data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn border border-[#C8A98A] text-[#7A6552] px-6 py-3 rounded-full hover:bg-[#C8A98A] hover:text-white transition-all duration-300"
+                    data-filter="bouquet">
+                Bouquets
+            </button>
+
+            <button class="filter-btn border border-[#C8A98A] text-[#7A6552] px-6 py-3 rounded-full hover:bg-[#C8A98A] hover:text-white transition-all duration-300"
+                    data-filter="hamper">
+                Gift Hampers
+            </button>
+
+            <button class="filter-btn border border-[#C8A98A] text-[#7A6552] px-6 py-3 rounded-full hover:bg-[#C8A98A] hover:text-white transition-all duration-300"
+                    data-filter="crochet">
+                Crochet
+            </button>
+
+        </div>
+
+        <!-- Product Grid -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {% for product in products %}
+
+            <div class="product-card group bg-white rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col"
+                 data-category="{{ product.category }}">
+
+                <!-- Image -->
+
+                <div class="overflow-hidden">
+
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}"
+                         class="w-full h-80 object-cover group-hover:scale-105 transition duration-700">
+
+                </div>
+
+                <!-- Content -->
+
+                <div class="p-6 flex flex-col flex-grow">
+
+                    <!-- Category Badge -->
+
+                    <div class="mb-4">
+
+                        {% if product.category == 'bouquet' %}
+                        <span class="inline-block bg-[#F5EDE5] text-[#7A6552] text-xs font-medium px-3 py-1 rounded-full">
+                            Bouquet
+                        </span>
+
+                        {% elif product.category == 'hamper' %}
+                        <span class="inline-block bg-[#F5EDE5] text-[#7A6552] text-xs font-medium px-3 py-1 rounded-full">
+                            Gift Hamper
+                        </span>
+
+                        {% elif product.category == 'crochet' %}
+                        <span class="inline-block bg-[#F5EDE5] text-[#7A6552] text-xs font-medium px-3 py-1 rounded-full">
+                            Crochet
+                        </span>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Product Name -->
+
+                    <h3 class="heading-font text-2xl text-[#2E2E2E] mb-3">
+
+                        {{ product.name }}
+
+                    </h3>
+
+                    <!-- Description -->
+
+                    <p class="text-gray-600 mb-6 flex-grow">
+
+                        {{ product.description }}
+
+                    </p>
+
+                    <p class="text-xs text-center text-gray-400 mb-4">
+                        Handcrafted by 8Petals
+                    </p>
+
+                    <!-- WhatsApp CTA -->
+
+                    <a href="https://wa.me/919561507467?text=Hi%20I%20am%20interested%20in%20{{ product.name }}.%20Could%20you%20please%20share%20more%20details?"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mt-auto bg-[#C8A98A] text-white text-center py-3 rounded-full hover:opacity-90 transition duration-300">
+
+                        Inquire on WhatsApp
+
+                    </a>
+
+                </div>
+
+            </div>
+            <div id="no-products"
+                 class="hidden text-center py-16">
+
+            <h3 class="heading-font text-3xl text-[#2E2E2E] mb-3">
+                No Products Found
+            </h3>
+
+            <p class="text-gray-500">
+                Try another category or search term.
+            </p>
+
+</div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
