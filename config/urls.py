@@ -9,6 +9,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     path('catalog/', views.catalog, name='catalog'),
+    path('sitemap.xml', views.sitemap, name='sitemap'),
 ]
 
 if settings.DEBUG:

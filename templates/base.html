@@ -1,23 +1,80 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>8Petals - Mystery of Flowers</title>
+
+    <!-- SEO -->
+
+    <title>8Petals | Handcrafted Bouquets, Gift Hampers & Crochet Creations</title>
+
+    <meta name="description"
+          content="Discover handcrafted bouquets, curated gift hampers, and handmade crochet creations by 8Petals. Thoughtfully crafted gifts for birthdays, anniversaries, and every special moment.">
+
+    <meta name="keywords"
+          content="8Petals, bouquets, flower bouquets, gift hampers, crochet gifts, handmade gifts, Pune flowers, anniversary gifts, birthday gifts, handcrafted gifts">
+
+    <meta name="author"
+          content="8Petals">
+
+    <meta name="robots"
+          content="index, follow">
+
+    <!-- Open Graph (WhatsApp / Facebook / Instagram) -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:title"
+          content="8Petals | Handcrafted Bouquets, Gift Hampers & Crochet Creations">
+
+    <meta property="og:description"
+          content="Thoughtfully crafted bouquets, curated gift hampers, and handmade crochet creations designed to make every occasion unforgettable.">
+
+    <!-- Replace later with your deployed domain -->
+
+    <meta property="og:url"
+          content="http://127.0.0.1:8000">
+
+    <!-- Replace later with a featured image URL -->
+
+    <meta property="og:image"
+          content="{% static 'images/logo resized.png' %}">
+
+    <!-- Twitter Preview -->
+
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="8Petals | Handcrafted Bouquets, Gift Hampers & Crochet Creations">
+
+    <meta name="twitter:description"
+          content="Handcrafted bouquets, gift hampers, and crochet creations made with love.">
+
     <!-- Tailwind CDN -->
+
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
+
         body {
             font-family: 'Poppins', sans-serif;
         }
+
         html {
             scroll-behavior: smooth;
         }
@@ -26,18 +83,17 @@
             font-family: 'Playfair Display', serif;
         }
 
-
-
-        .filter-btn{
+        .filter-btn {
             transition: all 0.3s ease;
         }
 
-        .product-card{
+        .product-card {
             transition: all 0.4s ease;
         }
-    </style>
-</head>
 
+    </style>
+
+</head>
 <body class="bg-[#FAF7F3] text-[#2E2E2E]">
 
     {% block content %}
